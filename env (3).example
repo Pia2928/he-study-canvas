@@ -1,0 +1,16 @@
+# Copy these into Render -> Environment. Never commit a real .env.
+ANTHROPIC_API_KEY=            # AI co-founder (canvas_ai). Set only in Render.
+MODEL=claude-sonnet-5-5
+ADMIN_TOKEN=                  # long random string; protects /admin/...
+DB_PATH=/var/data/study.db    # on a Render persistent disk
+ALLOCATION_SEED=he-canvas-2026   # fix before launch, never change afterwards
+CANVAS_SECONDS=1200           # time for the slide in seconds (soft limit: handed in automatically)
+ASSIGNED_IDEA=3               # which of the five ideas everyone works on (1-5)
+SURVEY_URL=                   # leave EMPTY when the app is embedded in Qualtrics (the Qualtrics script moves on); only for the redirect version: link to the next survey (pid is appended)
+FRAME_ANCESTORS='self' https://*.qualtrics.com https://*.prolific.com
+ALLOW_FORCED_CONDITION=0      # 1 only for testing (?cond=canvas_ai / canvas_noai)
+ALLOW_PREVIEW_PID=0           # 1 only for testing (opens /study without a pid)
+
+# Speed: Compi fetches the first suggestions for all boxes in the background. For even faster free-text chat answers try MODEL=claude-haiku-5-5 (check quality first).
+# MAX_OUTPUT_TOKENS=300
+# LLM_TIMEOUT=20
