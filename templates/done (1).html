@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block bodyclass %}done-body{% endblock %}
+{% block body %}
+<link rel="stylesheet" href="{{ url_for('static', filename='intro.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='lab.css') }}">
+<main class="page done-page">
+    <h1>{{ t.done_title }}</h1>
+    <p class="lead">{{ t.done_text }}</p>
+    <section class="done-plan" aria-label="Your project plan">
+        <h2 class="done-name">{{ boxes.title or "Your project plan" }}</h2>
+        {% if boxes.tagline %}<p class="done-tag">{{ boxes.tagline }}</p>{% endif %}
+        <ol class="hk-bmc done-bmc">
+            {% for b in blocks %}<li class="c-{{ b.key }}"><span class="hk-bt">{{ b.title }}</span><span class="hk-bq done-txt{% if not boxes[b.key] %} empty{% endif %}">{{ boxes[b.key] or "Not filled in" }}</span></li>{% endfor %}
+        </ol>
+    </section>
+    <div class="done-bar">
+        <a class="btn ghost" id="keep" href="{{ late_url }}">Keep working on my plan</a>
+        <a class="btn ghost" href="{{ url_for('plan_download', pid=pid) }}" download>Download your project plan</a>
+        {% if survey_url %}<a class="btn" id="go" href="{{ survey_url }}">{{ t.done_button }}</a>{% endif %}
+    </div>
+</main>
+<script>
+(function () {
+    var framed = false;
+    try { framed = window.self !== window.top; } catch (e) { framed = true; }
+    var msg = { type: "he_done", pid: {{ pid|tojson }}, cond: {{ condition|tojson }} };
+    if (framed) {
+        // embedded in a Qualtrics page: tell the page we are finished (it moves on by itself) instead of redirecting
+        var go = document.getElementById("go");
+        function tell() { try { window.parent.postMessage(msg, "*"); } catch (e) {} }
+        if (go) { go.removeAttribute("href"); go.addEventListener("click", tell); }
+    }
+})();
+</script>
+{% endblock %}
