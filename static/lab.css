@@ -1,0 +1,93 @@
+/* Look of the EEG lab app: warm paper background, pastel Business Model Canvas boxes, serif prompts with a coloured bar, beige answer bubbles,
+   a white rounded composer with a green send button. Loaded after canvas.css on the canvas, opening and last page. */
+:root { --lab-bg:#faf9f5; --lab-ink:#1f1e1d; --lab-line:#e6e3da; --lab-line2:#d3cfc2; --lab-green:#0a5f2d; --lab-sage:#9bb8a5; --lab-bubble:#e9e2d3; --lab-note:#3b392f; --lab-muted:#6a675d; }
+.c-customers { --lab:#A9D8B8; } .c-uvp { --lab:#F8DC82; } .c-channels { --lab:#F6B0C9; } .c-relationships { --lab:#D9BEEA; } .c-income { --lab:#A2DDD6; }
+.c-steps { --lab:#EBC9BF; } .c-resources { --lab:#BFCBF3; } .c-activities { --lab:#A5CCF3; } .c-partners { --lab:#CBE3A1; } .c-costs { --lab:#F5CB92; }
+body.canvas-page, body.intro-body, body.done-body { background: var(--lab-bg); color: var(--lab-ink); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+body.canvas-page { --slide: var(--lab-green); --page: var(--lab-bg); }
+
+/* top bar and banner */
+.canvas-page .topbar { background: #fff; border-bottom: 1px solid var(--lab-line); }
+.canvas-page .brand { color: var(--lab-ink); }
+.canvas-page #barfill { background: var(--lab-sage); }
+.canvas-page .bar { background: var(--lab-line); }
+.canvas-page .timer { background: #f1eee5; color: var(--lab-muted); }
+.canvas-page .topbar .btn, .canvas-page .btn { background: var(--lab-green); border-radius: 10px; }
+.canvas-page .btn:hover { background: #084d24; } .canvas-page .btn:disabled { background: #c9ccc4; }
+.canvas-page .btn.ghost { background: #fff; color: var(--lab-ink); border: 1px solid var(--lab-line2); }
+.canvas-page .banner, .canvas-page .banner-ai { background: #f1eee5; color: var(--lab-muted); font-weight: 400; border-bottom: 1px solid var(--lab-line); }
+.canvas-page .banner-dot, .canvas-page .banner:not(.banner-ai) .banner-dot { background: var(--lab-sage); animation: none; }
+
+/* chat panel (Compi) */
+.canvas-page .ai-head, .canvas-page .side-head { background: #fff; color: var(--lab-ink); border-bottom: 1px solid var(--lab-line); }
+.canvas-page .side-head .dot, .canvas-page .ai-head .dot { background: var(--lab-sage); }
+.canvas-page .thread { background: var(--lab-bg); }
+.canvas-page .msg.user .bubble { background: var(--lab-bubble); color: var(--lab-ink); border-radius: 18px; padding: 10px 15px; }
+.canvas-page .msg.assistant .bubble { background: transparent; border: 0; border-left: 6px solid var(--lab, #ddd); border-radius: 0; box-shadow: none; padding: 2px 0 2px 14px;
+    font-family: Georgia, "Times New Roman", serif; font-size: 16.5px; line-height: 1.45; color: #262522; }
+.canvas-page .boxlabel, .canvas-page .chips-label { color: var(--lab-muted); }
+.canvas-page .chip { background: #fff; border: 1px solid var(--lab-line2); border-radius: 10px; color: var(--lab-ink); }
+.canvas-page .chip:hover:not(.used) { border-color: var(--lab-green); box-shadow: none; transform: none; background: #f6faf7; }
+.canvas-page .chip .add { color: var(--lab-green); }
+.canvas-page .chip.used { background: #f1eee5; border-color: var(--lab-line); } .canvas-page .chip.used .add { color: var(--lab-muted); }
+.canvas-page .chip-btn { background: #fff; color: var(--lab-ink); border: 1px solid var(--lab-line2); }
+.canvas-page .chip-btn:hover { background: #f6faf7; }
+.canvas-page .composer { border: 1px solid var(--lab-line2); border-radius: 18px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.04); padding: 8px 8px 8px 16px; }
+.canvas-page .composer:focus-within { border-color: var(--lab-sage); box-shadow: 0 0 0 3px rgba(155,184,165,.3); }
+.canvas-page .composer #send { background: var(--lab-sage); color: #fff; }
+.canvas-page .composer #send:disabled { background: #d9d6cc; }
+.canvas-page .typing span { background: var(--lab-sage); }
+
+/* editor */
+.canvas-page .editor { border-top: 5px solid var(--lab, var(--lab-sage)); box-shadow: none; border: 1px solid var(--lab-line); border-top: 6px solid var(--lab-green); }
+.canvas-page .ed-step { color: var(--lab-muted); }
+.canvas-page .editor h2 { font-family: -apple-system, "Segoe UI", sans-serif; font-weight: 700; }
+.canvas-page .ed-question { font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.45; color: #262522; }
+.canvas-page .editor textarea { border: 1px solid var(--lab-line2); border-radius: 12px; font-size: 18px; background: #fff; }
+.canvas-page .editor textarea:focus { border-color: var(--lab-sage); box-shadow: 0 0 0 3px rgba(155,184,165,.3); }
+
+/* the canvas: pastel boxes, white number badge, no sticky notes */
+.canvas-page .card[class*="c-"], .canvas-page .slide-box[class*="c-"] { background: var(--lab); border: 2px solid transparent; border-radius: 12px; padding: 10px 12px; gap: 4px; box-shadow: none; }
+.canvas-page .card[class*="c-"] .card-top { background: transparent; color: var(--lab-ink); padding: 0; border-radius: 0; }
+.canvas-page .card[class*="c-"] h3 { color: var(--lab-ink); font-size: .9rem; font-weight: 700; }
+.canvas-page .card[class*="c-"] .num, .canvas-page .card[class*="c-"].done .num { background: #fff; color: var(--lab-ink); width: 22px; height: 22px; font-size: 12px; }
+.canvas-page .card[class*="c-"].active .num { background: var(--lab-ink); color: #fff; }
+.canvas-page .card[class*="c-"] > div:last-child { padding: 2px 0 0; }
+.canvas-page .sticky, .canvas-page .card:nth-child(even) .sticky { background: transparent; color: var(--lab-note); box-shadow: none; transform: none; padding: 0; border-radius: 0; font-size: 12.5px; line-height: 1.35; }
+.canvas-page .card-empty { color: rgba(59,57,47,.6); }
+.canvas-page .card[class*="c-"].active { border-color: var(--lab-ink); box-shadow: none; }
+.canvas-page .card[class*="c-"].locked { background: #fff; border: 2px solid var(--lab); border-style: solid; color: #8d8a7e; }
+.canvas-page .card[class*="c-"].locked h3 { color: #8d8a7e; font-weight: 600; } .canvas-page .card[class*="c-"].locked .num { background: var(--lab); color: var(--lab-ink); }
+.canvas-page .card[class*="c-"].done:not(.active) { opacity: .92; }
+.canvas-page .card:hover:not(.locked) { transform: none; box-shadow: none; filter: brightness(.98); }
+.canvas-page .grid { gap: 8px; }
+.canvas-page .swatches, .canvas-page .swatch-label { display: none; }
+
+/* opening page and last page: the lab's canvas overview */
+.hk-bmc, .done-bmc { counter-reset: bx; }
+.hk-bmc li { counter-increment: bx; background: var(--lab); border: 0; border-top: 0; border-radius: 12px; box-shadow: none; position: relative; }
+.hk-bmc li .hk-bt::before { content: counter(bx); display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-right: 7px; border-radius: 50%; background: #fff; font-size: 12px; font-weight: 700; vertical-align: middle; }
+.hk-bmc.mini li .hk-bt::before { display: none; }
+.hk-bmc .c-customers { --b:var(--lab); }
+.done-page .btn:not(.ghost), .intro-page .btn:not(.ghost) { background: var(--lab-green); }
+.done-plan, .hk-sec { box-shadow: none; border-color: var(--lab-line); }
+.hk-bar .btn { background: var(--lab-green); } .hk-bar .btn:disabled { background: #c9ccc4; } .hk-bar .btn.ghost { background: #fff; }
+
+/* canvas boxes: badge above the title (as in the lab overview), words never broken */
+.canvas-page .card[class*="c-"] .card-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+.canvas-page .card[class*="c-"] h3 { font-size: .8rem; line-height: 1.2; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.canvas-page .card[class*="c-"] .num { width: 20px; height: 20px; font-size: 11px; }
+.canvas-page .card-empty { overflow-wrap: normal; word-break: normal; hyphens: none; font-size: 11.5px; }
+.hk-kicker { color: var(--lab-muted); }
+.hk-idea { border-color: var(--lab-green); }
+.hk-idea textarea:focus { border-color: var(--lab-sage); box-shadow: 0 0 0 3px rgba(155,184,165,.3); }
+.canvas-page .card[class*="c-"] .card-empty, .canvas-page .card[class*="c-"].active .card-empty { color: rgba(59,57,47,.7); font-style: normal; }
+.canvas-page .card[class*="c-"].locked .card-empty { color: #8d8a7e; }
+
+
+/* preview of the plan: the same pastel boxes as the canvas, plain text, boxes only as tall as their text */
+.slide-grid { grid-template-rows: repeat(3, auto) auto !important; grid-auto-rows: auto !important; background: #fff !important; }
+.slide-head, .canvas-page .slide-head { background: var(--lab-green) !important; }
+.slide-box[class*="c-"] { background: var(--lab) !important; padding: 10px 12px !important; border-radius: 12px; }
+.slide-box[class*="c-"] h3 { background: transparent !important; color: var(--lab-ink) !important; padding: 0 !important; margin: 0 0 4px !important; text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.slide-box[class*="c-"] .sticky, .slide-box:nth-child(even) .sticky { background: transparent !important; box-shadow: none !important; transform: none !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; font-size: .85rem; line-height: 1.4; }
